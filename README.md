@@ -1,5 +1,7 @@
 # X-TFC Pontryagin Neural Networks for Fuel-Optimal Earth–Mars Transfers
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24726763.svg)](https://doi.org/10.5281/zenodo.24726763)
+
 This repository provides an independent implementation, reproduction, and systematic benchmark of Extreme Theory of Functional Connections (X-TFC) Pontryagin Neural Networks (PoNNs) for fuel-optimal low-thrust Earth–Mars rendezvous, following Andrea D'Ambrosio & Roberto Furfaro (2024), *"Learning Fuel-Optimal Trajectories for Space Applications via Pontryagin Neural Networks"*, *Aerospace* 11(3), 228 (`doi:10.3390/aerospace11030228`). We benchmark standalone global PoNNs, a multi-arc split-domain PoNN, indirect shooting (single-start, multi-start, and deterministic energy-optimal continuation), a hybrid PoNN-to-shooting warm-start, and 180-node Legendre–Gauss–Lobatto (LGL) direct collocation across held-out random seeds, physical parameter sweeps, and solar radiation pressure (SRP) perturbations. All reported tables, figures, and hypothesis tests are generated directly from stored JSON logs under `results/`; Earth's $J_2$ oblateness is excluded from heliocentric trajectory optimization and used only in the prescribed Earth-departure escape propagation (`escape_phase.py`).
 
 ## Scenario A Summary Results
@@ -51,4 +53,19 @@ python3 run_all.py --from-stored
 ├── run_all.py                 # Entry point for reproducing tables/figures from results/
 ├── main.py                    # Single-case CLI entry point
 └── requirements.txt           # Pinned Python dependencies
+```
+
+## Citation
+
+Nirbaan Singh (2026), *"Benchmarking and Hybrid Refinement of Pontryagin Neural Networks for Low-Thrust Earth–Mars Transfers with Solar Radiation Pressure"*, Zenodo, https://doi.org/10.5281/zenodo.24726763.
+
+```bibtex
+@misc{singh2026ponn_earth_mars,
+  author    = {Singh, Nirbaan},
+  title     = {Benchmarking and Hybrid Refinement of Pontryagin Neural Networks for Low-Thrust Earth--Mars Transfers with Solar Radiation Pressure},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24726763},
+  url       = {https://doi.org/10.5281/zenodo.24726763}
+}
 ```
