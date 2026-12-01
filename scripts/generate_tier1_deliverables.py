@@ -142,8 +142,8 @@ def compute_all_holm_verdicts(ablation: dict, extra: dict) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 def write_tab1_convergence(prereg: dict) -> None:
     """Table 1: Scenario A convergence on fresh seeds 2000..2099 with 95% Wilson CIs."""
-    p_sc = prereg["ponn_scaled_am0.0"]["summary"]
-    p_pa = prereg["ponn_paper_u01_am0.0"]["summary"]
+    p_sc = prereg["ponn_scaled_am0.0"]["summary"]["refined"]
+    p_pa = prereg["ponn_paper_u01_am0.0"]["summary"]["refined"]
     p_co = prereg["collocation_am0.0"]["summary"]
     p_sh = prereg["paired_srp_0.0"]["summary"]["shooting"]
     p_hy = prereg["paired_srp_0.0"]["summary"]["hybrid"]
@@ -377,8 +377,8 @@ def plot_fig1_switching_throttle(a3: dict) -> None:
 def plot_fig2_convergence_bars(prereg: dict) -> None:
     labels = ["PoNN\n(scaled)", "PoNN\n(paper $U(0,1)$)", "LGL-180\nColloc.", "Shooting\n($A/m=0$)", "Hybrid\n($A/m=0$)", "Shooting\n($A/m=0.5$)", "Hybrid\n($A/m=0.5$)", "Shooting\n($A/m=1.0$)", "Hybrid\n($A/m=1.0$)"]
     entries = [
-        prereg["ponn_scaled_am0.0"]["summary"],
-        prereg["ponn_paper_u01_am0.0"]["summary"],
+        prereg["ponn_scaled_am0.0"]["summary"]["refined"],
+        prereg["ponn_paper_u01_am0.0"]["summary"]["refined"],
         prereg["collocation_am0.0"]["summary"],
         prereg["paired_srp_0.0"]["summary"]["shooting"],
         prereg["paired_srp_0.0"]["summary"]["hybrid"],

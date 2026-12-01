@@ -10,6 +10,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
 RESULTS = ROOT / "results"
 TABLES = RESULTS / "tables"
 
@@ -21,7 +22,7 @@ def test_no_stale_additions_summary():
 
 def test_report_section_ordering_and_repro_command():
     """Item 4: REPORT.md sections must be strictly ascending and use run_all.py."""
-    txt = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    txt = (DOCS / "REPORT.md").read_text(encoding="utf-8")
     nums = [int(m.group(1)) for m in re.finditer(r"^## (\d+)\.", txt, flags=re.MULTILINE)]
     assert nums == list(range(1, len(nums) + 1)), f"Non-ascending REPORT.md sections: {nums}"
     assert "python3 run_all.py --from-stored" in txt
@@ -31,7 +32,7 @@ def test_report_section_ordering_and_repro_command():
 
 def test_no_plateau_ceiling_gibbs_in_sec3_and_sec8():
     """Item 1: REPORT.md §3.2 and §8 must not claim an irreducible plateau/ceiling/Gibbs limit."""
-    txt = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    txt = (DOCS / "REPORT.md").read_text(encoding="utf-8")
     sec3 = txt.split("\n## 3.")[1].split("\n## 4.")[0]
     sec8 = txt.split("\n## 8.")[1].split("\n## 9.")[0]
     for sec_name, body in [("Sec 3", sec3), ("Sec 8", sec8)]:
@@ -41,7 +42,7 @@ def test_no_plateau_ceiling_gibbs_in_sec3_and_sec8():
 
 def test_a4d_failed_fuel_marked_nan():
     """Item 5: A4(d) uniform_140_lm_svd failed row must show NaN, not -0.46 kg."""
-    txt = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    txt = (DOCS / "REPORT.md").read_text(encoding="utf-8")
     assert "-0.46" not in txt
     m = re.search(r"\|\s*A4\(d\) Grid/Opt\s*\|\s*uniform_140_lm_svd\s*\|([^|\n]*\|){2}\s*([^|\n]+)\|", txt)
     assert m is not None, "Could not find A4(d) uniform_140_lm_svd row in REPORT.md"
@@ -50,7 +51,7 @@ def test_a4d_failed_fuel_marked_nan():
 
 def test_scenario_b_247_9_softened_wording():
     """Item 6: §7 and README must soften 247.9 d from 'established infeasible' to 'no feasible solution found'."""
-    report = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    report = (DOCS / "REPORT.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     sec7 = report.split("\n## 7.")[1].split("\n## 8.")[0]
     assert "is infeasible" not in sec7.lower()
@@ -62,7 +63,7 @@ def test_scenario_b_247_9_softened_wording():
 def test_prereg_2000_narrative_matches_table_and_json():
     """Item 2: Every narrative number in REPORT.md §8.2 must match stored JSON and table."""
     prereg = json.loads((RESULTS / "prereg_fresh_2000_2099.json").read_text(encoding="utf-8"))
-    report = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    report = (DOCS / "REPORT.md").read_text(encoding="utf-8")
     sec8 = report.split("\n## 8.")[1].split("\n## 9.")[0]
 
     # Split narrative after the table
@@ -108,7 +109,7 @@ def test_tier2_exploratory_cells_marked():
 
 def test_tier3_and_addendum2_match_tables_and_json():
     """Tier 3 and Addendum 2 narrative numbers in REPORT.md must match JSON and LaTeX tables."""
-    report = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    report = (DOCS / "REPORT.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     t3 = json.loads((RESULTS / "tier3_split_domain_7000.json").read_text(encoding="utf-8"))
@@ -135,7 +136,7 @@ def test_tier3_and_addendum2_match_tables_and_json():
 def test_no_broken_latex_escaping_in_docs():
     """README.md must have no literal tab/CR from unescaped LaTeX; REPORT.md no double-escaped \\\\text."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    report = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    report = (DOCS / "REPORT.md").read_text(encoding="utf-8")
     assert "\t" not in readme, "Literal tab found in README.md (unescaped \\text or \\theta)"
     assert "\r" not in readme, "Literal CR found in README.md (unescaped \\rho)"
     assert "\\\\text" not in report, "Double-escaped \\\\text found in REPORT.md"
@@ -144,14 +145,14 @@ def test_no_broken_latex_escaping_in_docs():
 
 def test_task3_language_audit_and_claims_md():
     """Task 3: neutral wording across docs, exact perturbation-aware PoNN sentence, and CLAIMS.md present."""
-    for fname in ("README.md", "REPORT.md", "ASSUMPTIONS.md", "DEVIATIONS.md"):
-        txt = (ROOT / fname).read_text(encoding="utf-8").lower()
-        assert "they did not" not in txt, f"'they did not' found in {fname}"
-        assert "published method fails" not in txt, f"'published method fails' found in {fname}"
+    for path in (ROOT / "README.md", DOCS / "REPORT.md", DOCS / "ASSUMPTIONS.md", DOCS / "DEVIATIONS.md"):
+        txt = path.read_text(encoding="utf-8").lower()
+        assert "they did not" not in txt, f"'they did not' found in {path.name}"
+        assert "published method fails" not in txt, f"'published method fails' found in {path.name}"
     expected_lit = "perturbation-aware ponns exist (j2 formation flying, verified abstract; cislunar high-fidelity ephemeris, abstract only; perturbation list unverified)"
-    assert expected_lit in (ROOT / "REPORT.md").read_text(encoding="utf-8").lower()
-    assert expected_lit in (ROOT / "ASSUMPTIONS.md").read_text(encoding="utf-8").lower()
-    claims_path = ROOT / "CLAIMS.md"
+    assert expected_lit in (DOCS / "REPORT.md").read_text(encoding="utf-8").lower()
+    assert expected_lit in (DOCS / "ASSUMPTIONS.md").read_text(encoding="utf-8").lower()
+    claims_path = DOCS / "CLAIMS.md"
     if claims_path.exists():
         ctxt = claims_path.read_text(encoding="utf-8")
         assert "| `C1` |" in ctxt and "| `C11` |" in ctxt
